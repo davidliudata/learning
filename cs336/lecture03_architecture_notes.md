@@ -4,6 +4,80 @@ Source: [lecture_03.pdf](https://github.com/stanford-cs336/lectures/blob/main/le
 
 Theme: the best way to learn is hands-on; the second best is to learn from what the many released LLMs have converged on.
 
+## Key figures
+
+Diagrams below are my own sketches (Mermaid, renders on GitHub). For the original figures, see the slides: [lecture_03.pdf](https://github.com/stanford-cs336/lectures/blob/main/lecture_03.pdf).
+
+| Slide page | Classic figure |
+|---|---|
+| p.3 | Original transformer block |
+| p.10 | Pre-norm vs post-norm (Xiong 2020) |
+| p.16 | FLOPs vs memory-bound ops — why RMSNorm still matters (Ivanov 2023) |
+| p.24–25 | GLU variants beat ReLU/GeLU (Shazeer 2020; Narang 2020) |
+| p.32–34 | RoPE: rotating word vectors by position |
+| p.40 | d_ff / d_model basin (Kaplan 2020) |
+| p.46 | Aspect-ratio scaling (Kaplan 2020; Tay 2021) |
+| p.61–63 | MQA / GQA diagrams and quality hit |
+| p.65–66 | Interleaved full + sliding-window attention (Command A, Gemma 4, OLMo 3) |
+
+**Pre-norm vs post-norm block** — pre-norm keeps the residual path (x → + → +) free of norms.
+
+```mermaid
+flowchart LR
+  subgraph PRE["Pre-norm (LLaMA and most modern LMs)"]
+    direction TB
+    b1[x] --> b2[RMSNorm] --> b3[Attention]
+    b1 --> b4((+))
+    b3 --> b4
+    b4 --> b5[RMSNorm] --> b6[SwiGLU FFN]
+    b4 --> b7((+))
+    b6 --> b7 --> b8[out]
+  end
+  subgraph POST["Post-norm (original, BERT)"]
+    direction TB
+    a1[x] --> a2[Attention]
+    a1 --> a3((+))
+    a2 --> a3 --> a4[LayerNorm] --> a5[FFN]
+    a4 --> a6((+))
+    a5 --> a6 --> a7[LayerNorm] --> a8[out]
+  end
+```
+
+**SwiGLU FFN** — FFN(x) = (Swish(xW1) ⊗ xV) W2; d_ff shrunk to ~8/3 · d_model.
+
+```mermaid
+flowchart LR
+  x[x] --> g["x W1 then Swish"]
+  x --> v["x V (gate)"]
+  g --> m(("elementwise x"))
+  v --> m
+  m --> w["W2"] --> y[FFN out]
+```
+
+**MHA vs GQA vs MQA** — fewer KV heads → smaller KV cache at decode time.
+
+```mermaid
+flowchart TB
+  subgraph MQA["MQA: all query heads share 1 KV"]
+    m1[Q1] --- mk[KV]
+    m2[Q2] --- mk
+    m3[Q3] --- mk
+    m4[Q4] --- mk
+  end
+  subgraph GQA["GQA: query heads share KV in groups"]
+    g1[Q1] --- gk1[KV1]
+    g2[Q2] --- gk1
+    g3[Q3] --- gk2[KV2]
+    g4[Q4] --- gk2
+  end
+  subgraph MHA["MHA: 1 KV head per query head"]
+    q1[Q1] --- k1[KV1]
+    q2[Q2] --- k2[KV2]
+    q3[Q3] --- k3[KV3]
+    q4[Q4] --- k4[KV4]
+  end
+```
+
 ## 1. Original vs modern transformer
 
 | Component | Original transformer (2017) | Modern "LLaMA-like" default |
