@@ -2,6 +2,48 @@
 
 Source: [lecture_16.pdf](https://github.com/stanford-cs336/lectures/blob/main/lecture_16.pdf) (Tatsu Hashimoto, Spring 2026). Notes are a summary; equations are written out in standard form because most of the slides' math is in images.
 
+## Key figures
+
+Diagrams below are my own sketches (Mermaid, renders on GitHub). For the original figures, see the slides: [lecture_16.pdf](https://github.com/stanford-cs336/lectures/blob/main/lecture_16.pdf).
+
+| Slide page | Classic figure |
+|---|---|
+| p.9 | PPO for language models (token-level actions, end-of-sequence reward) |
+| p.16 | Healthy PPO training curves |
+| p.18 | PPO vs GRPO objective (DeepSeekMath) |
+| p.21 | GRPO vs RFT results |
+| p.23–24 | GRPO's biased baseline and length bias (Dr. GRPO) |
+| p.29–30 | R1-Zero response length / "aha moment" and the Dr. GRPO rebuttal |
+| p.31 | R1 pipeline |
+| p.43 | Kimi length reward |
+| p.46 | Kimi RL infrastructure |
+| p.50 | Qwen 3 post-training stages |
+
+**GRPO training loop**
+
+```mermaid
+flowchart LR
+  A[Prompt batch] --> B["Sample G responses per prompt"]
+  B --> C["Verifier reward: correct and format"]
+  C --> D["Advantage = r minus group mean, divided by group std"]
+  D --> E["Policy gradient step with clipping and KL"]
+  E --> B
+  D -. "Dr. GRPO: drop std, constant length normalizer" .-> E
+```
+
+**DeepSeek R1 pipeline**
+
+```mermaid
+flowchart LR
+  V3[DeepSeek-V3 base] -->|GRPO, rule rewards only| Z[R1-Zero]
+  V3 --> S1["Long-CoT cold-start SFT"]
+  S1 --> RL["Reasoning RL with GRPO plus language-consistency reward"]
+  RL --> S2["SFT: 600k reasoning + 200k general"]
+  S2 --> RH["RLHF stage, also GRPO"]
+  RH --> R1[DeepSeek-R1]
+  R1 -->|800k CoT traces| D["Distilled Qwen 2.5 / Llama models"]
+```
+
 ## 1. Why RLVR
 
 - Pretraining + SFT + RLHF gets you to roughly GPT-3.5. Getting to o1 / R1-level reasoning needs **RL at scale**.
