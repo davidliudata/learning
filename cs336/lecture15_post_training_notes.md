@@ -2,6 +2,55 @@
 
 Source: [lecture_15.pdf](https://github.com/stanford-cs336/lectures/blob/main/lecture_15.pdf) (Tatsu Hashimoto, Spring 2026). Notes are a summary; equations are written out in standard form because most of the slides' math is in images.
 
+## Key figures
+
+Diagrams below are my own sketches (Mermaid, renders on GitHub). For the original figures, see the slides: [lecture_15.pdf](https://github.com/stanford-cs336/lectures/blob/main/lecture_15.pdf).
+
+| Slide page | Classic figure |
+|---|---|
+| p.6, p.31 | InstructGPT 3-step pipeline: SFT → reward model → PPO (Ouyang 2022) |
+| p.17 | Length bias in preference evals (Dubois 2023) |
+| p.20 | Fine-tuning on unknown facts → more hallucination (Gekhman 2023) |
+| p.26 | ~500 safety examples are enough |
+| p.30 | Midtraining / two-phase training (MiniCPM) |
+| p.33 | Generator–verifier gap in summarization |
+| p.43–44 | Annotator demographics and style effects |
+| p.48 | Length effects of RLHF |
+| p.56–58 | DPO derivation and gradient |
+| p.63 | Reward over-optimization curves |
+| p.64 | Calibration lost after RLHF |
+
+**Where post-training fits**
+
+```mermaid
+flowchart LR
+  P[Pretraining on web data] --> M["Midtraining: mix instruction data into late pretraining"]
+  M --> S["SFT: imitate demonstrations"]
+  S --> R{Preference optimization}
+  R -->|"PPO: reward model + on-policy rollouts"| F[Aligned chat model]
+  R -->|"DPO: supervised loss on preference pairs"| F
+  H[Pairwise preference data: humans or AI feedback] --> R
+```
+
+**PPO-based RLHF vs DPO**
+
+```mermaid
+flowchart TB
+  subgraph PPO["RLHF with PPO"]
+    direction LR
+    p1[Preference pairs] --> p2[Train reward model]
+    p2 --> p3["Policy samples rollouts"]
+    p3 --> p4["Score with RM, minus KL to reference"]
+    p4 --> p5["PPO update with value model"]
+    p5 --> p3
+  end
+  subgraph DPO["DPO"]
+    direction LR
+    d1[Preference pairs] --> d2["One supervised loss: raise log-ratio of chosen, lower log-ratio of rejected"]
+    d2 --> d3[Updated policy]
+  end
+```
+
 ## 1. Why post-training
 
 - Pretraining gets you GPT-3. Getting to InstructGPT / ChatGPT needs **tighter control** over outputs — instruction following is a remarkable form of control.
