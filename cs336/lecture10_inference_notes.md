@@ -2,6 +2,8 @@
 
 Source: [lecture_10.py](https://github.com/stanford-cs336/lectures/blob/main/lecture_10.py) (Percy Liang, Spring 2026 — executable lecture). Notes are a summary; the numbers for Llama 2 13B come from re-running the lecture's own formulas.
 
+Abbreviations (GRPO, KV, SFT, …) are spelled out in [GLOSSARY.md](GLOSSARY.md).
+
 ## Key figures
 
 Diagrams below are my own sketches (Mermaid, renders on GitHub). The lecture's original figures are referenced in its `image(...)` calls — mostly from the [JAX Scaling Book inference chapter](https://jax-ml.github.io/scaling-book/inference/) and the cited papers.

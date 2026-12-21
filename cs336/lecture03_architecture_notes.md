@@ -2,6 +2,8 @@
 
 Source: [lecture_03.pdf](https://github.com/stanford-cs336/lectures/blob/main/lecture_03.pdf) (Tatsu Hashimoto, Spring 2026). Notes are a summary; some equations are written out in standard form because the slides' math is partly in images.
 
+Abbreviations (GRPO, KV, SFT, …) are spelled out in [GLOSSARY.md](GLOSSARY.md).
+
 Theme: the best way to learn is hands-on; the second best is to learn from what the many released LLMs have converged on.
 
 ## Key figures

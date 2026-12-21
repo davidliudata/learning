@@ -2,6 +2,8 @@
 
 Source: [lecture_16.pdf](https://github.com/stanford-cs336/lectures/blob/main/lecture_16.pdf) (Tatsu Hashimoto, Spring 2026). Notes are a summary; equations are written out in standard form because most of the slides' math is in images.
 
+Abbreviations (GRPO, KV, SFT, …) are spelled out in [GLOSSARY.md](GLOSSARY.md).
+
 ## Key figures
 
 Diagrams below are my own sketches (Mermaid, renders on GitHub). For the original figures, see the slides: [lecture_16.pdf](https://github.com/stanford-cs336/lectures/blob/main/lecture_16.pdf).
