@@ -31,6 +31,7 @@ def main() -> None:
     ap.add_argument("--backend", choices=["vllm", "hf"], default="vllm")
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--out-dir", default="runs/baseline")
+    ap.add_argument("--print-examples", type=int, default=3, help="examples per category echoed to stdout")
     args = ap.parse_args()
 
     examples = load_gsm8k(args.data, args.n_examples, seed=args.seed)
@@ -73,6 +74,11 @@ def main() -> None:
             "mean_response_tokens": sum(r["response_tokens"] for r in rows) / n,
         }
         print(name, json.dumps(summary[name]), flush=True)
+        # Modal wipes the container disk, so also print a few examples per category to the log.
+        for c in (1, 2, 3):
+            for row in [r for r in rows if r["category"] == c][: args.print_examples]:
+                print(f"[{name} cat{c}] gt={row['ground_truth']!r} response={row['response'][:400]!r}",
+                      flush=True)
 
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
 

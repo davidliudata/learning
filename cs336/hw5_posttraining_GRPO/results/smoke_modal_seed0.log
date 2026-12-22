@@ -1,0 +1,176 @@
+✓ Initialized. View run at 
+https://modal.com/apps/lxdwind1001/main/ap-IeTMKiWiaaAdNBqcbE7Hty
+[modal-client] 2026-12-21T21:37:01-0800 Mount of '/Users/da/Documents/claudecode/learning/cs336/hw5_posttraining_GRPO/work/assignment5-alignment/experiments' is empty.
+✓ Created objects.
+├── 🔨 Created mount CLAUDE.md
+├── 🔨 Created mount AGENTS.md
+├── 🔨 Created mount uv.lock
+├── 🔨 Created mount pyproject.toml
+├── 🔨 Created mount 
+│   /Users/da/Documents/claudecode/learning/cs336/hw5_posttraining_GRPO/work/ass
+│   ignment5-alignment/experiments
+├── 🔨 Created mount 
+│   /Users/da/Documents/claudecode/learning/cs336/hw5_posttraining_GRPO/work/ass
+│   ignment5-alignment/scripts
+├── 🔨 Created mount PythonPackage:cs336_alignment
+├── 🔨 Created mount 
+│   /Users/da/Documents/claudecode/learning/cs336/hw5_posttraining_GRPO/work/ass
+│   ignment5-alignment/cs336_alignment
+├── 🔨 Created mount 
+│   /Users/da/Documents/claudecode/learning/cs336/hw5_posttraining_GRPO/work/ass
+│   ignment5-alignment/data
+└── 🔨 Created function run_command.
+Submitting 1 Modal jobs with max_containers=4, gpu=B200:2, timeout=3600s.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+python -u scripts/train_grpo.py --num-rollout-steps 10 --eval-every 5 --n-val 256 --seed 0 --wandb --out-dir runs/grpo_smoke
+/root/cs336_alignment/drgrpo_grader.py:45: SyntaxWarning: invalid escape sequence '\{'
+  m = re.search("^\\\\text\{(?P<text>.+?)\}$", answer)
+/root/cs336_alignment/drgrpo_grader.py:320: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "")
+/root/cs336_alignment/drgrpo_grader.py:673: SyntaxWarning: invalid escape sequence '\^'
+  BAD_REGEXES = ["\^[0-9]+\^", "\^[0-9][0-9]+"]
+/root/cs336_alignment/drgrpo_grader.py:673: SyntaxWarning: invalid escape sequence '\^'
+  BAD_REGEXES = ["\^[0-9]+\^", "\^[0-9][0-9]+"]
+/root/cs336_alignment/drgrpo_grader.py:753: SyntaxWarning: invalid escape sequence '\d'
+  p1 = re.compile("(\d)(,)(\d\d\d)($|\D)")
+/root/cs336_alignment/drgrpo_grader.py:768: SyntaxWarning: invalid escape sequence '\{'
+  m = re.search("^\\\\text\{(?P<text>.+?)\}$", expr)
+/root/cs336_alignment/drgrpo_grader.py:801: SyntaxWarning: invalid escape sequence '\^'
+  expr = re.sub(f"{unit}(es)?(s)? *(\^[0-9]+)?", "", expr)
+/root/cs336_alignment/drgrpo_grader.py:802: SyntaxWarning: invalid escape sequence '\^'
+  expr = re.sub("\^ *\\\\circ", "", expr)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:14<00:14, 14.72s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:14<00:00,  7.36s/it]
+
+[1ALoading weights:   0%|          | 0/179 [00:00<?, ?it/s]
+[1ALoading weights:  26%|██▋       | 47/179 [00:00<00:00, 459.97it/s]
+[1ALoading weights:  83%|████████▎ | 148/179 [00:00<00:00, 778.08it/s]Loading weights: 100%|██████████| 179/179 [00:00<00:00, 784.93it/s]
+(APIServer pid=75) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=97) <frozen importlib._bootstrap_external>:1296: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+(EngineCore pid=97) <frozen importlib._bootstrap_external>:1296: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(EngineCore pid=97) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=97) Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+(EngineCore pid=97) Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  3.21it/s]
+(EngineCore pid=97) Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  5.40it/s]
+(EngineCore pid=97) 
+(EngineCore pid=97) 2026-12-22 05:38:31,231 - INFO - autotuner.py:262 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=97) 2026-12-22 05:38:31,234 - INFO - autotuner.py:268 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=97) 
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  16%|█▌        | 8/51 [00:00<00:00, 73.32it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  35%|███▌      | 18/51 [00:00<00:00, 87.05it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  59%|█████▉    | 30/51 [00:00<00:00, 101.46it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  80%|████████  | 41/51 [00:00<00:00, 102.10it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:00<00:00, 91.02it/s]
+(EngineCore pid=97) 
+[1ACapturing CUDA graphs (decode, FULL):   0%|          | 0/51 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (decode, FULL):  16%|█▌        | 8/51 [00:00<00:00, 78.86it/s]
+[1ACapturing CUDA graphs (decode, FULL):  45%|████▌     | 23/51 [00:00<00:00, 120.45it/s]
+[1ACapturing CUDA graphs (decode, FULL):  71%|███████   | 36/51 [00:00<00:00, 109.55it/s]
+[1ACapturing CUDA graphs (decode, FULL):  98%|█████████▊| 50/51 [00:00<00:00, 119.43it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 51/51 [00:00<00:00, 115.99it/s]
+(APIServer pid=75) INFO:     Started server process [75]
+(APIServer pid=75) INFO:     Waiting for application startup.
+(APIServer pid=75) INFO:     Application startup complete.
+(APIServer pid=75) INFO:     127.0.0.1:34750 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:61875 - "GET /get_world_size HTTP/1.1" 200 OK
+INFO 12-22 05:38:40 [pynccl.py:111] vLLM is using nccl==2.27.5
+(APIServer pid=75) INFO:     127.0.0.1:38764 - "POST /init_weight_transfer_engine HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:21058 - "POST /v1/completions HTTP/1.1" 200 OK
+step 0: val/reward=0, val/format_reward=0.3789, val/response_tokens=123.8
+(APIServer pid=75) INFO:     127.0.0.1:51804 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:50896 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:38305 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:42321 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:58626 - "POST /v1/completions HTTP/1.1" 200 OK
+step 1: train/loss=-0.003479, train/response_tokens=99.44, time/rollout_s=1.005, time/step_s=18.69, train/reward_mean=0.003906, train/format_reward_mean=0.5586, train/answer_reward_mean=0.003906, train/raw_reward_mean=0.003906, train/raw_reward_std=0.0625, train/raw_reward_max=1, train/raw_reward_min=0, train/frac_zero_std_groups=0.9688, train/grad_norm=0.1748, train/token_entropy=1.052, train/response_tokens_mean=101.3
+(APIServer pid=75) INFO:     127.0.0.1:51281 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:44590 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:40706 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:63601 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:33499 - "POST /v1/completions HTTP/1.1" 200 OK
+step 2: train/loss=0, train/response_tokens=107.5, time/rollout_s=1.082, time/step_s=4.36, train/reward_mean=0, train/format_reward_mean=0.4648, train/answer_reward_mean=0, train/raw_reward_mean=0, train/raw_reward_std=0, train/raw_reward_max=0, train/raw_reward_min=0, train/frac_zero_std_groups=1, train/grad_norm=0, train/token_entropy=0.868, train/response_tokens_mean=108.6
+(APIServer pid=75) INFO:     127.0.0.1:51443 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:28344 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:65433 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:63436 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:34805 - "POST /v1/completions HTTP/1.1" 200 OK
+step 3: train/loss=-0.002716, train/response_tokens=118, time/rollout_s=1.115, time/step_s=4.484, train/reward_mean=0.003906, train/format_reward_mean=0.4844, train/answer_reward_mean=0.003906, train/raw_reward_mean=0.003906, train/raw_reward_std=0.0625, train/raw_reward_max=1, train/raw_reward_min=0, train/frac_zero_std_groups=0.9688, train/grad_norm=0.124, train/token_entropy=0.9275, train/response_tokens_mean=119.5
+(APIServer pid=75) INFO:     127.0.0.1:51870 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:35442 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:59457 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:27170 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:53816 - "POST /v1/completions HTTP/1.1" 200 OK
+step 4: train/loss=0, train/response_tokens=122.9, time/rollout_s=1.145, time/step_s=4.358, train/reward_mean=0, train/format_reward_mean=0.5078, train/answer_reward_mean=0, train/raw_reward_mean=0, train/raw_reward_std=0, train/raw_reward_max=0, train/raw_reward_min=0, train/frac_zero_std_groups=1, train/grad_norm=0, train/token_entropy=0.8677, train/response_tokens_mean=124.3
+(APIServer pid=75) INFO:     127.0.0.1:38092 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:28140 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:36555 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:54367 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:29718 - "POST /v1/completions HTTP/1.1" 200 OK
+step 5: train/loss=-0.004761, train/response_tokens=128.6, time/rollout_s=1.323, time/step_s=4.623, train/reward_mean=0.003906, train/format_reward_mean=0.4844, train/answer_reward_mean=0.003906, train/raw_reward_mean=0.003906, train/raw_reward_std=0.0625, train/raw_reward_max=1, train/raw_reward_min=0, train/frac_zero_std_groups=0.9688, train/grad_norm=0.165, train/token_entropy=0.9699, train/response_tokens_mean=129.8
+(APIServer pid=75) INFO:     127.0.0.1:35001 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:42885 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:64341 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:64265 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:39667 - "POST /v1/completions HTTP/1.1" 200 OK
+step 5: val/reward=0.01172, val/format_reward=0.5781, val/response_tokens=137.4
+(APIServer pid=75) INFO:     127.0.0.1:64155 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:39922 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:61913 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:39803 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:43511 - "POST /v1/completions HTTP/1.1" 200 OK
+step 6: train/loss=-0.02102, train/response_tokens=128, time/rollout_s=1.07, time/step_s=4.18, train/reward_mean=0.01953, train/format_reward_mean=0.5156, train/answer_reward_mean=0.01953, train/raw_reward_mean=0.01953, train/raw_reward_std=0.1387, train/raw_reward_max=1, train/raw_reward_min=0, train/frac_zero_std_groups=0.8438, train/grad_norm=0.3379, train/token_entropy=0.8631, train/response_tokens_mean=129.5
+(APIServer pid=75) INFO:     127.0.0.1:26251 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:47183 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:32831 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:17596 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:35367 - "POST /v1/completions HTTP/1.1" 200 OK
+step 7: train/loss=-0.0245, train/response_tokens=138.9, time/rollout_s=1.136, time/step_s=4.487, train/reward_mean=0.03906, train/format_reward_mean=0.5703, train/answer_reward_mean=0.03906, train/raw_reward_mean=0.03906, train/raw_reward_std=0.1941, train/raw_reward_max=1, train/raw_reward_min=0, train/frac_zero_std_groups=0.75, train/grad_norm=0.4707, train/token_entropy=0.7853, train/response_tokens_mean=139.6
+(APIServer pid=75) INFO:     127.0.0.1:32129 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:45538 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:46945 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:56898 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:40437 - "POST /v1/completions HTTP/1.1" 200 OK
+step 8: train/loss=-0.01872, train/response_tokens=147.8, time/rollout_s=1.264, time/step_s=4.551, train/reward_mean=0.03906, train/format_reward_mean=0.5078, train/answer_reward_mean=0.03906, train/raw_reward_mean=0.03906, train/raw_reward_std=0.1941, train/raw_reward_max=1, train/raw_reward_min=0, train/frac_zero_std_groups=0.75, train/grad_norm=0.4941, train/token_entropy=0.7941, train/response_tokens_mean=148.6
+(APIServer pid=75) INFO:     127.0.0.1:58657 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:19270 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:64798 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:41824 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:47949 - "POST /v1/completions HTTP/1.1" 200 OK
+step 9: train/loss=-0.03009, train/response_tokens=156.2, time/rollout_s=1.313, time/step_s=4.765, train/reward_mean=0.05859, train/format_reward_mean=0.5391, train/answer_reward_mean=0.05859, train/raw_reward_mean=0.05859, train/raw_reward_std=0.2353, train/raw_reward_max=1, train/raw_reward_min=0, train/frac_zero_std_groups=0.6875, train/grad_norm=0.4316, train/token_entropy=0.7911, train/response_tokens_mean=157
+(APIServer pid=75) INFO:     127.0.0.1:36732 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:22410 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:26009 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:43876 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:52199 - "POST /v1/completions HTTP/1.1" 200 OK
+step 10: train/loss=-0.08907, train/response_tokens=141.4, time/rollout_s=1.172, time/step_s=5.658, train/reward_mean=0.1328, train/format_reward_mean=0.5977, train/answer_reward_mean=0.1328, train/raw_reward_mean=0.1328, train/raw_reward_std=0.34, train/raw_reward_max=1, train/raw_reward_min=0, train/frac_zero_std_groups=0.375, train/grad_norm=0.7539, train/token_entropy=0.7757, train/response_tokens_mean=143.6
+(APIServer pid=75) INFO:     127.0.0.1:54675 - "POST /pause HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:41336 - "POST /update_weights HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:30500 - "POST /reset_prefix_cache HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:36629 - "POST /resume HTTP/1.1" 200 OK
+(APIServer pid=75) INFO:     127.0.0.1:19844 - "POST /v1/completions HTTP/1.1" 200 OK
+step 10: val/reward=0.08594, val/format_reward=0.6172, val/response_tokens=151.7
+(APIServer pid=75) INFO:     Shutting down
+(APIServer pid=75) INFO:     Waiting for application shutdown.
+(APIServer pid=75) INFO:     Application shutdown complete.
+(APIServer pid=75) INFO:     Finished server process [75]
+Completed: python -u scripts/train_grpo.py --num-rollout-steps 10 --eval-every 5 --n-val 256 --seed 0 --wandb --out-dir runs/grpo_smoke
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/lxdwind1001/main/ap-IeTMKiWiaaAdNBqcbE7Hty
